@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Preventiva & Reklamacije</title>
+  <title>CRAFT-SHEET</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -18,6 +18,8 @@
       --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --craft-red: #ef4444;
+      --sheet-blue: #3b82f6;
       --res-bg: #1e293b;
       --res-border: #eab308;
       --done-bg: #14532d;
@@ -97,6 +99,26 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .brand-header {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 0;
+    }
+
+    .brand-craft {
+      color: var(--craft-red);
+    }
+
+    .brand-dash {
+      color: var(--text);
+    }
+
+    .brand-sheet {
+      color: var(--sheet-blue);
     }
 
     .input-grid {
@@ -195,7 +217,7 @@
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 64px;
+      padding-bottom: 24px;
     }
 
     table {
@@ -365,6 +387,14 @@
       font-size: 14px;
     }
 
+    /* Futer na dnu */
+    .bottom-quote {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 14px 12px 24px;
+    }
+
     /* Modal prozor po sredini ekrana */
     .modal-backdrop {
       position: fixed;
@@ -489,17 +519,24 @@
   <!-- EKRAN ZA PRIJAVU -->
   <div id="loginView" class="login-wrap">
     <form id="loginForm" class="login-card">
+      <div class="brand-header">
+        <span class="brand-craft">CRAFT</span><span class="brand-dash">-</span><span class="brand-sheet">SHEET</span>
+      </div>
       <h1 class="login-title">Prijava korisnika</h1>
       <div id="loginError" class="login-error"></div>
       <input type="email" id="loginEmail" placeholder="Korisnički nalog (email)" required autocomplete="username" />
       <input type="password" id="loginPassword" placeholder="Lozinka" required autocomplete="current-password" />
       <button type="submit" id="btnLogin" class="btn btn-add">Prijavi se</button>
+      <div class="bottom-quote">Svako ko ima zdrav razum može da poludi</div>
     </form>
   </div>
 
   <!-- GLAVNA APLIKACIJA -->
   <div id="appView" class="hidden">
     <div class="top-bar">
+      <div class="brand-header">
+        <span class="brand-craft">CRAFT</span><span class="brand-dash">-</span><span class="brand-sheet">SHEET</span>
+      </div>
       <div class="input-grid">
         <input type="text" id="inNaziv" placeholder="1. Naziv klijenta *" />
         <input type="text" id="inAdresa" placeholder="2. Adresa" />
@@ -530,6 +567,8 @@
         </tbody>
       </table>
     </div>
+
+    <footer class="bottom-quote">Svako ko ima zdrav razum može da poludi</footer>
   </div>
 
   <!-- MODAL PROZOR PO SREDINI EKRANA -->
@@ -661,7 +700,6 @@
       return "Korisnik";
     }
 
-    // Praćenje prijave korisnika
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (user) {
@@ -872,7 +910,6 @@
         .join("");
     }
 
-    // Otvaranje modalnog prozora na klik na Naziv
     tableBody.addEventListener("click", (e) => {
       const openBtn = e.target.closest("[data-open-modal]");
       if (openBtn) {
@@ -957,7 +994,6 @@
       if (e.target === detailModal) closeModal();
     });
 
-    // Izmena direktno u tabeli i štikliranje završetka posla
     tableBody.addEventListener("change", (e) => {
       const tr = e.target.closest("tr");
       if (!tr) return;
