@@ -18,6 +18,8 @@
       --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --res-bg: #1e293b;
+      --res-border: #eab308;
       --done-bg: #14532d;
       --done-border: #16a34a;
       --done-text: #dcfce7;
@@ -38,6 +40,53 @@
       overscroll-behavior-y: none;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* Ekran za prijavu */
+    .login-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .login-error {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    /* Gornja kompaktna traka */
     .top-bar {
       position: sticky;
       top: 0;
@@ -56,7 +105,10 @@
       gap: 6px;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -64,14 +116,17 @@
       color: var(--text);
       padding: 9px 10px;
       font-size: 16px;
+      font-family: inherit;
       outline: none;
     }
 
-    input[type="text"]:focus {
+    input:focus,
+    textarea:focus {
       border-color: var(--accent);
     }
 
-    input::placeholder {
+    input::placeholder,
+    textarea::placeholder {
       color: var(--muted);
       font-size: 14px;
     }
@@ -88,21 +143,39 @@
       font-size: 16px !important;
     }
 
-    .btn-add {
-      background: var(--accent);
-      color: #fff;
+    .btn {
       border: none;
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 9px 12px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      color: #fff;
     }
 
-    .btn-add:active {
-      background: var(--accent-hover);
+    .btn:active {
       transform: scale(0.98);
+    }
+
+    .btn-add {
+      background: var(--accent);
+    }
+
+    .btn-add:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-logout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .btn-logout:hover {
+      color: var(--text);
     }
 
     .status-dot {
@@ -117,11 +190,12 @@
       background: #22c55e;
     }
 
+    /* Tabela */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
 
     table {
@@ -147,11 +221,11 @@
       border-right: 1px solid var(--border);
     }
 
-    th:nth-child(1), td:nth-child(1) { width: 150px; }
+    th:nth-child(1), td:nth-child(1) { width: 155px; }
     th:nth-child(2), td:nth-child(2) { width: 150px; }
     th:nth-child(3), td:nth-child(3) { width: 140px; }
-    th:nth-child(4), td:nth-child(4) { width: 170px; }
-    th:nth-child(5), td:nth-child(5) { width: 70px; text-align: center; }
+    th:nth-child(4), td:nth-child(4) { width: 165px; }
+    th:nth-child(5), td:nth-child(5) { width: 85px; text-align: center; }
 
     thead th:nth-child(1) {
       position: sticky;
@@ -179,6 +253,35 @@
       vertical-align: middle;
     }
 
+    .naziv-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      text-align: left;
+      padding: 7px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .naziv-btn:hover,
+    .naziv-btn:active {
+      background: rgba(59, 130, 246, 0.16);
+    }
+
+    .res-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #facc15;
+      line-height: 1.2;
+    }
+
     .cell-input {
       width: 100%;
       background: transparent;
@@ -196,6 +299,17 @@
       border-color: var(--accent);
     }
 
+    /* Rezervisan red */
+    tbody tr.reserved {
+      background-color: rgba(234, 179, 8, 0.08);
+    }
+
+    tbody tr.reserved td:nth-child(1) {
+      background-color: #1c222d;
+      box-shadow: inset 3px 0 0 var(--res-border);
+    }
+
+    /* Zavrsen red - ceo red zelen */
     tbody tr.completed {
       background-color: var(--done-bg) !important;
       color: var(--done-text) !important;
@@ -207,6 +321,11 @@
 
     tbody tr.completed td:nth-child(1) {
       background-color: var(--done-bg) !important;
+      box-shadow: none;
+    }
+
+    tbody tr.completed .res-badge {
+      color: #86efac;
     }
 
     .status-cell {
@@ -245,43 +364,224 @@
       padding: 24px;
       font-size: 14px;
     }
+
+    /* Modal prozor po sredini ekrana */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    textarea.modal-ta {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .res-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .res-info {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .res-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-reserve {
+      background: #eab308;
+      color: #0f172a;
+      flex: 1;
+    }
+
+    .btn-unreserve {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      flex: 1;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      padding-top: 6px;
+    }
+
+    .btn-save {
+      background: var(--accent);
+      flex: 1;
+    }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="input-grid">
-      <input type="text" id="inNaziv" placeholder="1. Naziv klijenta *" />
-      <input type="text" id="inAdresa" placeholder="2. Adresa" />
-      <input type="text" id="inPreventivni" placeholder="3. Preventivni pregled" />
-      <input type="text" id="inReklamacija" placeholder="4. Reklamacija (kvar)" />
+  <!-- EKRAN ZA PRIJAVU -->
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <h1 class="login-title">Prijava korisnika</h1>
+      <div id="loginError" class="login-error"></div>
+      <input type="email" id="loginEmail" placeholder="Korisnički nalog (email)" required autocomplete="username" />
+      <input type="password" id="loginPassword" placeholder="Lozinka" required autocomplete="current-password" />
+      <button type="submit" id="btnLogin" class="btn btn-add">Prijavi se</button>
+    </form>
+  </div>
+
+  <!-- GLAVNA APLIKACIJA -->
+  <div id="appView" class="hidden">
+    <div class="top-bar">
+      <div class="input-grid">
+        <input type="text" id="inNaziv" placeholder="1. Naziv klijenta *" />
+        <input type="text" id="inAdresa" placeholder="2. Adresa" />
+        <input type="text" id="inPreventivni" placeholder="3. Preventivni pregled" />
+        <input type="text" id="inReklamacija" placeholder="4. Reklamacija (kvar)" />
+      </div>
+      <div class="actions-row">
+        <span id="connDot" class="status-dot" title="Status veze"></span>
+        <input type="text" id="searchBox" class="search-input" placeholder="🔍 Pretraži..." />
+        <button id="btnAdd" class="btn btn-add">+ Dodaj</button>
+        <button id="btnLogout" class="btn btn-logout" title="Odjavi se">Odjava</button>
+      </div>
     </div>
-    <div class="actions-row">
-      <span id="connDot" class="status-dot" title="Status veze"></span>
-      <input type="text" id="searchBox" class="search-input" placeholder="🔍 Pretraži klijenta, adresu, kvar..." />
-      <button id="btnAdd" class="btn-add">+ Dodaj</button>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Naziv</th>
+            <th>Adresa</th>
+            <th>Preventivni</th>
+            <th>Reklamacija</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="5" class="empty-msg">Učitavanje podataka...</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Naziv</th>
-          <th>Adresa</th>
-          <th>Preventivni</th>
-          <th>Reklamacija</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody">
-        <tr><td colspan="5" class="empty-msg">Učitavanje podataka...</td></tr>
-      </tbody>
-    </table>
+  <!-- MODAL PROZOR PO SREDINI EKRANA -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalHeaderTitle">Detalji klijenta</h2>
+        <button type="button" id="btnCloseModal" class="btn-close" aria-label="Zatvori">×</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="mNaziv">Naziv</label>
+        <input type="text" id="mNaziv" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="mAdresa">Adresa</label>
+        <input type="text" id="mAdresa" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="mPreventivni">Preventivni pregled</label>
+        <textarea id="mPreventivni" class="modal-ta"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="mReklamacija">Reklamacija (kvar)</label>
+        <textarea id="mReklamacija" class="modal-ta"></textarea>
+      </div>
+
+      <div class="res-box">
+        <div id="mReservationInfo" class="res-info">Status rezervacije: Slobodno</div>
+        <div class="res-actions">
+          <button type="button" id="btnReserve" class="btn btn-reserve">Rezerviši</button>
+          <button type="button" id="btnUnreserve" class="btn btn-unreserve">Poništi rezervaciju</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btnSaveModal" class="btn btn-save">Sačuvaj izmene</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getDatabase,
       ref,
@@ -303,9 +603,20 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
+
     const klijentiRef = ref(db, "klijenti");
     const connectedRef = ref(db, ".info/connected");
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const loginForm = document.getElementById("loginForm");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginError = document.getElementById("loginError");
+    const btnLogin = document.getElementById("btnLogin");
+    const btnLogout = document.getElementById("btnLogout");
 
     const connDot = document.getElementById("connDot");
     const tableBody = document.getElementById("tableBody");
@@ -317,31 +628,142 @@
     const inReklamacija = document.getElementById("inReklamacija");
     const btnAdd = document.getElementById("btnAdd");
 
+    const detailModal = document.getElementById("detailModal");
+    const btnCloseModal = document.getElementById("btnCloseModal");
+    const btnSaveModal = document.getElementById("btnSaveModal");
+    const btnReserve = document.getElementById("btnReserve");
+    const btnUnreserve = document.getElementById("btnUnreserve");
+    const mNaziv = document.getElementById("mNaziv");
+    const mAdresa = document.getElementById("mAdresa");
+    const mPreventivni = document.getElementById("mPreventivni");
+    const mReklamacija = document.getElementById("mReklamacija");
+    const mReservationInfo = document.getElementById("mReservationInfo");
+
+    let currentUser = null;
+    let currentUserLabel = "";
+    let usersMap = {};
     let allRows = [];
+    let activeModalId = null;
+    let unsubscribeRows = null;
+    let unsubscribeUsers = null;
 
-    onValue(connectedRef, (snap) => {
-      if (snap.val() === true) {
-        connDot.classList.add("online");
+    function fallbackNameFromEmail(email) {
+      if (!email) return "Korisnik";
+      return email.split("@")[0];
+    }
+
+    function getUserDisplayName(uid, fallbackName) {
+      if (uid && usersMap[uid] && usersMap[uid].name) {
+        return usersMap[uid].name;
+      }
+      if (fallbackName) return fallbackName;
+      if (uid) return uid.slice(0, 6);
+      return "Korisnik";
+    }
+
+    // Praćenje prijave korisnika
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        currentUserLabel = fallbackNameFromEmail(user.email);
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        startRealtimeListeners(user.uid);
       } else {
-        connDot.classList.remove("online");
+        stopRealtimeListeners();
+        activeModalId = null;
+        detailModal.classList.add("hidden");
+        appView.classList.add("hidden");
+        loginView.classList.remove("hidden");
       }
     });
 
-    onValue(klijentiRef, (snapshot) => {
-      const data = snapshot.val();
-      allRows = [];
-      if (data) {
-        Object.keys(data).forEach((key) => {
-          allRows.push({ id: key, ...data[key] });
-        });
-        allRows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.remove("show");
+      loginError.textContent = "";
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Prijavljivanje...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          loginEmail.value.trim(),
+          loginPassword.value
+        );
+        loginPassword.value = "";
+      } catch (err) {
+        loginError.textContent = "Neispravan nalog ili lozinka.";
+        loginError.classList.add("show");
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Prijavi se";
       }
-      renderTable();
-    }, (error) => {
-      tableBody.innerHTML = `<tr><td colspan="5" class="empty-msg">Greška sa bazom: Proveri Firebase Rules (${error.message})</td></tr>`;
     });
+
+    btnLogout.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    function startRealtimeListeners(uid) {
+      stopRealtimeListeners();
+
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === true) {
+          connDot.classList.add("online");
+        } else {
+          connDot.classList.remove("online");
+        }
+      });
+
+      const myUserRef = ref(db, `users/${uid}`);
+      unsubscribeUsers = onValue(ref(db, "users"), (snap) => {
+        usersMap = snap.val() || {};
+        if (!usersMap[uid] || !usersMap[uid].name) {
+          update(myUserRef, {
+            name: currentUserLabel,
+            email: currentUser?.email || ""
+          }).catch(() => {});
+        } else {
+          currentUserLabel = usersMap[uid].name;
+        }
+        renderTable();
+        syncModalReservationUI();
+      });
+
+      unsubscribeRows = onValue(
+        klijentiRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          allRows = [];
+          if (data) {
+            Object.keys(data).forEach((key) => {
+              allRows.push({ id: key, ...data[key] });
+            });
+            allRows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+          renderTable();
+          syncModalReservationUI();
+        },
+        (error) => {
+          tableBody.innerHTML = `<tr><td colspan="5" class="empty-msg">Greška sa bazom: ${error.message}</td></tr>`;
+        }
+      );
+    }
+
+    function stopRealtimeListeners() {
+      if (typeof unsubscribeRows === "function") {
+        unsubscribeRows();
+        unsubscribeRows = null;
+      }
+      if (typeof unsubscribeUsers === "function") {
+        unsubscribeUsers();
+        unsubscribeUsers = null;
+      }
+    }
 
     function addNewRow() {
+      if (!currentUser) return;
       const naziv = inNaziv.value.trim();
       const adresa = inAdresa.value.trim();
       const preventivni = inPreventivni.value.trim();
@@ -355,10 +777,13 @@
       const newRef = push(klijentiRef);
       set(newRef, {
         naziv: naziv || "Bez naziva",
-        adresa: adresa,
-        preventivni: preventivni,
-        reklamacija: reklamacija,
+        adresa,
+        preventivni,
+        reklamacija,
         zavrseno: false,
+        reservedByUid: null,
+        reservedByName: null,
+        createdByUid: currentUser.uid,
         createdAt: Date.now()
       });
 
@@ -393,7 +818,13 @@
       const q = searchBox.value.trim().toLowerCase();
       const filtered = q
         ? allRows.filter((r) =>
-            [r.naziv, r.adresa, r.preventivni, r.reklamacija]
+            [
+              r.naziv,
+              r.adresa,
+              r.preventivni,
+              r.reklamacija,
+              getUserDisplayName(r.reservedByUid, r.reservedByName)
+            ]
               .join(" ")
               .toLowerCase()
               .includes(q)
@@ -406,25 +837,127 @@
       }
 
       tableBody.innerHTML = filtered
-        .map(
-          (row) => `
-          <tr class="${row.zavrseno ? "completed" : ""}" data-id="${row.id}">
-            <td><input class="cell-input" data-field="naziv" value="${escapeAttr(row.naziv)}" /></td>
-            <td><input class="cell-input" data-field="adresa" value="${escapeAttr(row.adresa)}" /></td>
-            <td><input class="cell-input" data-field="preventivni" value="${escapeAttr(row.preventivni)}" /></td>
-            <td><input class="cell-input" data-field="reklamacija" value="${escapeAttr(row.reklamacija)}" /></td>
-            <td>
-              <div class="status-cell">
-                <input type="checkbox" class="chk-done" ${row.zavrseno ? "checked" : ""} />
-                <button class="btn-del" title="Obriši red">×</button>
-              </div>
-            </td>
-          </tr>
-        `
-        )
+        .map((row) => {
+          const isReserved = Boolean(row.reservedByUid);
+          const resName = isReserved
+            ? getUserDisplayName(row.reservedByUid, row.reservedByName)
+            : "";
+          const rowClasses = [
+            row.zavrseno ? "completed" : "",
+            !row.zavrseno && isReserved ? "reserved" : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          return `
+            <tr class="${rowClasses}" data-id="${row.id}">
+              <td>
+                <button type="button" class="naziv-btn" data-open-modal="${row.id}">
+                  <span>${escapeAttr(row.naziv || "Bez naziva")}</span>
+                  ${isReserved ? `<span class="res-badge">Rezervisao: ${escapeAttr(resName)}</span>` : ""}
+                </button>
+              </td>
+              <td><input class="cell-input" data-field="adresa" value="${escapeAttr(row.adresa)}" /></td>
+              <td><input class="cell-input" data-field="preventivni" value="${escapeAttr(row.preventivni)}" /></td>
+              <td><input class="cell-input" data-field="reklamacija" value="${escapeAttr(row.reklamacija)}" /></td>
+              <td>
+                <div class="status-cell">
+                  <input type="checkbox" class="chk-done" ${row.zavrseno ? "checked" : ""} />
+                  <button type="button" class="btn-del" title="Obriši red">×</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
         .join("");
     }
 
+    // Otvaranje modalnog prozora na klik na Naziv
+    tableBody.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-modal]");
+      if (openBtn) {
+        openModalForRow(openBtn.dataset.openModal);
+        return;
+      }
+
+      if (e.target.classList.contains("btn-del")) {
+        const tr = e.target.closest("tr");
+        const id = tr.dataset.id;
+        const row = allRows.find((r) => r.id === id);
+        if (confirm(`Obrisati klijenta "${row?.naziv || ""}"?`)) {
+          remove(ref(db, `klijenti/${id}`));
+        }
+      }
+    });
+
+    function openModalForRow(id) {
+      const row = allRows.find((r) => r.id === id);
+      if (!row) return;
+      activeModalId = id;
+      mNaziv.value = row.naziv || "";
+      mAdresa.value = row.adresa || "";
+      mPreventivni.value = row.preventivni || "";
+      mReklamacija.value = row.reklamacija || "";
+      syncModalReservationUI();
+      detailModal.classList.remove("hidden");
+    }
+
+    function syncModalReservationUI() {
+      if (!activeModalId) return;
+      const row = allRows.find((r) => r.id === activeModalId);
+      if (!row) return;
+
+      if (row.reservedByUid) {
+        const name = getUserDisplayName(row.reservedByUid, row.reservedByName);
+        mReservationInfo.textContent = `Rezervisao: ${name}`;
+        btnReserve.disabled = false;
+        btnUnreserve.disabled = false;
+      } else {
+        mReservationInfo.textContent = "Status rezervacije: Slobodno";
+        btnReserve.disabled = false;
+        btnUnreserve.disabled = true;
+      }
+    }
+
+    btnReserve.addEventListener("click", () => {
+      if (!activeModalId || !currentUser) return;
+      const displayName = getUserDisplayName(currentUser.uid, currentUserLabel);
+      update(ref(db, `klijenti/${activeModalId}`), {
+        reservedByUid: currentUser.uid,
+        reservedByName: displayName
+      });
+    });
+
+    btnUnreserve.addEventListener("click", () => {
+      if (!activeModalId) return;
+      update(ref(db, `klijenti/${activeModalId}`), {
+        reservedByUid: null,
+        reservedByName: null
+      });
+    });
+
+    btnSaveModal.addEventListener("click", () => {
+      if (!activeModalId) return;
+      update(ref(db, `klijenti/${activeModalId}`), {
+        naziv: mNaziv.value.trim() || "Bez naziva",
+        adresa: mAdresa.value.trim(),
+        preventivni: mPreventivni.value.trim(),
+        reklamacija: mReklamacija.value.trim()
+      });
+      closeModal();
+    });
+
+    function closeModal() {
+      activeModalId = null;
+      detailModal.classList.add("hidden");
+    }
+
+    btnCloseModal.addEventListener("click", closeModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+
+    // Izmena direktno u tabeli i štikliranje završetka posla
     tableBody.addEventListener("change", (e) => {
       const tr = e.target.closest("tr");
       if (!tr) return;
@@ -442,17 +975,6 @@
     tableBody.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && e.target.classList.contains("cell-input")) {
         e.target.blur();
-      }
-    });
-
-    tableBody.addEventListener("click", (e) => {
-      if (e.target.classList.contains("btn-del")) {
-        const tr = e.target.closest("tr");
-        const id = tr.dataset.id;
-        const naziv = tr.querySelector('[data-field="naziv"]').value;
-        if (confirm(`Obrisati klijenta "${naziv}"?`)) {
-          remove(ref(db, `klijenti/${id}`));
-        }
       }
     });
 
